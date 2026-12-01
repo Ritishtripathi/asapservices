@@ -3,51 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ASAP IFM Services: manned guarding, housekeeping, event protection and technical manpower across India. PSARA licensed, ISO 9001:2015. Book a free site survey.">
-  <meta name="keywords" content="integrated facility management company India, security guard services Gurugram, housekeeping services Delhi NCR">
-  <meta name="theme-color" content="#21133f">
-  <title>Integrated Facility Management &amp; Security Services | ASAP India</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Integrated Facility Management & Security Services | ASAP India</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-<body>
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-left"><span>24×7 Helpline</span><a href="tel:+919899192639">+91 98991 92639</a><i></i><a href="mailto:info@asapservicesindia.com">info@asapservicesindia.com</a></div>
-      <div class="topbar-right"><span>PSARA Licensed</span><b></b><span>ISO 9001:2015</span><b></b><span>ASAP International</span></div>
+<body>{{-- resources/views/layouts/header.blade.php --}}
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <a href="tel:+919899192639"><i class="fa-solid fa-phone"></i> +91 98991 92639</a>
+      <a href="mailto:info@asapservicesindia.com"><i class="fa-solid fa-envelope"></i> info@asapservicesindia.com</a>
+    </div>
+    <div class="topbar-right">
+      <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
     </div>
   </div>
+</div>
 
-  <header class="site-header" id="siteHeader">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="ASAP home">
-        <img class="brand-logo" src="asap-logo.png" alt="ASAP IFM Services India">
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" id="mainNav">
-        <div class="nav-item has-dropdown">
-          <a href="#why-asap">About <span class="chevron"></span></a>
-          <div class="dropdown">
-            <a href="#why-asap">Our Story</a><a href="#why-asap">Vision &amp; Values</a><a href="#why-asap">Leadership &amp; Presence</a>
-          </div>
-        </div>
-        <div class="nav-item has-dropdown">
-          <a href="#services">Services <span class="chevron"></span></a>
-          <div class="dropdown">
-            <a href="#services">Manned Guarding</a><a href="#services">Housekeeping</a><a href="#services">Technical Manpower</a>
-          </div>
-        </div>
-        <a href="#industries">Industries</a>
-        <a href="#clients">Clients</a>
-        <a href="#credentials">Investors</a>
-        <a href="#careers">Careers</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="#contact">Request a proposal <span>↗</span></a>
-      </nav>
-    </div>
-  </header>
+<header class="site-header" id="siteHeader">
+  <div class="container nav-wrap">
+    <a class="brand" href="{{ url('/') }}" aria-label="ASAP home">
+      <img class="brand-logo" src="asap-logo.png" alt="ASAP IFM Services India">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link active" href="{{ url('/') }}#home">Home</a>
+      <a class="nav-link" href="{{ url('/') }}#about">About</a>
+
+      {{-- Services dropdown --}}
+      <div class="nav-item has-dropdown">
+        <a class="nav-link" href="{{ url('/') }}#services">Services <i class="fa-solid fa-chevron-down chev"></i></a>
+        <ul class="nav-dd">
+          <li><a class="nav-dd-item" href="{{ url('/integrated-facility-management') }}"><i class="fa-solid fa-building"></i> Integrated Facility Management</a></li>
+          <li><a class="nav-dd-item" href="{{ url('/manned-guarding') }}"><i class="fa-solid fa-shield-halved"></i> Manned Guarding</a></li>
+          <li><a class="nav-dd-item" href="{{ url('/training-and-skill-development') }}"><i class="fa-solid fa-user-graduate"></i> Training &amp; Skill Development</a></li>
+          <li><a class="nav-dd-item" href="{{ url('/technology-security-systems') }}"><i class="fa-solid fa-video"></i> Technology &amp; Security Systems</a></li>
+          <li><a class="nav-dd-item" href="{{ url('/events-executive-protection') }}"><i class="fa-solid fa-calendar-check"></i> Events &amp; Executive Protection</a></li>
+          <li><a class="nav-dd-item" href="{{ url('/risk-assessment') }}"><i class="fa-solid fa-clipboard-check"></i> Risk Assessment</a></li>
+          <li><a class="nav-dd-item" href="{{ url('/human-resource-management') }}"><i class="fa-solid fa-users"></i> Human Resource Management</a></li>
+        </ul>
+      </div>
+
+      <a class="nav-link" href="{{ url('/') }}#clients">Clients</a>
+      <a class="nav-link" href="{{ url('/') }}#credentials">Investors</a>
+      <a class="nav-link" href="{{ url('/') }}#careers">Careers</a>
+      <a class="nav-link" href="{{ url('/') }}#contact">Contact</a>
+      <a class="nav-cta" href="{{ url('/') }}#contact">Request a proposal <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </div>
+</header>
 
   <main>
     <section class="hero" id="home">
@@ -241,16 +252,63 @@
     <section class="closing-cta" id="contact"><div class="container closing-inner"><div><p class="eyebrow"><span></span> Let's work together</p><h2>Let’s make your site safer, cleaner and <em>easier to run.</em></h2><p>Book a free site survey — our team will respond within one business day.</p></div><div class="closing-actions"><a class="btn btn-primary" href="mailto:info@asapservicesindia.com?subject=Book%20a%20free%20site%20survey">Book a site survey <span>↗</span></a><a class="call-link" href="tel:+919899192639">Call 24×7 <strong>+91 98991 92639</strong></a></div></div></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <div class="footer-brand-col"><a class="brand footer-brand" href="#home"><img class="brand-logo" src="asap-logo.png" alt="ASAP IFM Services India"></a><p>Passion to Serve. Professional facility management and security services, delivered with discipline and care.</p><div class="footer-social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">f</a></div></div>
-      <div class="footer-col"><h4>About ASAP</h4><a href="#why-asap">Our Story</a><a href="#why-asap">Vision &amp; Values</a><a href="#why-asap">Leadership</a><a href="#credentials">Quality &amp; Compliance</a></div>
-      <div class="footer-col"><h4>Our Services</h4><a href="#services">Manned Guarding</a><a href="#services">Housekeeping</a><a href="#services">Event Protection</a><a href="#services">Technical Manpower</a><a href="#technology">Technology</a></div>
-      <div class="footer-col"><h4>Explore</h4><a href="#industries">Industries</a><a href="#clients">Clients &amp; Sites</a><a href="#careers">Careers</a><a href="#credentials">Credentials</a></div>
-      <div class="footer-col footer-contact"><h4>Get in touch</h4><a href="tel:+919899192639">+91 98991 92639</a><a href="mailto:info@asapservicesindia.com">info@asapservicesindia.com</a><p>24×7 control room<br>Pan-India operations</p><a class="footer-proposal" href="#contact">Request a proposal ↗</a></div>
+ {{-- resources/views/layouts/footer.blade.php --}}
+<footer class="site-footer" id="footer">
+  <div class="container footer-main">
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="{{ url('/') }}">
+        <img class="brand-logo" src="{{ asset('website/images/asap-logo.png') }}" alt="ASAP IFM Services India">
+      </a>
+      <p>ASAP IFM Services India Pvt. Ltd is an integrated facility management, security and workforce solutions company headquartered in Gurugram.</p>
+      <p class="footer-small">PSARA licensed. ISO 9001:2015 certified.<br>CAPSI member.<br>D-U-N-S® Number: 73-785-5256</p>
+      <div class="footer-social">
+        <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> ASAP IFM Services India Pvt. Ltd. All rights reserved.</span><div><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div><span class="footer-tagline">PASSION TO SERVE <b>·</b> www.asapservicesindia.com</span></div>
-  </footer>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="{{ url('/integrated-facility-management') }}">Integrated facility management</a>
+      <a href="{{ url('/manned-guarding') }}">Security services</a>
+      <a href="{{ url('/') }}#services">Housekeeping and mechanised cleaning</a>
+      <a href="{{ url('/technology-security-systems') }}">Technology-enabled monitoring</a>
+      <a href="{{ url('/human-resource-management') }}">Workforce management</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="{{ url('/') }}#about">About ASAP</a>
+      <a href="{{ url('/') }}#about">Leadership</a>
+      <a href="{{ url('/') }}#industries">Industries</a>
+      <a href="{{ url('/') }}#clients">Clients</a>
+      <a href="{{ url('/') }}#credentials">Investors</a>
+      <a href="{{ url('/') }}#credentials">Compliance and certificates</a>
+      <a href="{{ url('/') }}#careers">Careers</a>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p>Unit No. 202, 2nd Floor, Navkriti Arcade, Sushant Lok-II, Sector 55, Gurugram 122011, Haryana</p>
+      <a href="tel:+919899192639"><i class="fa-solid fa-phone"></i> &nbsp;+91 98991 92639</a>
+      <a href="mailto:info@asapservicesindia.com"><i class="fa-solid fa-envelope"></i> &nbsp;info@asapservicesindia.com</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom-wrap">
+    <div class="container footer-bottom">
+      <span>© <span id="year">{{ date('Y') }}</span> ASAP IFM Services India Pvt. Ltd. All rights reserved.</span>
+      <div>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms</a>
+        <a href="#">Compliances</a>
+      </div>
+    </div>
+  </div>
+</footer>
   <script src="script.js"></script>
 </body>
 </html>
