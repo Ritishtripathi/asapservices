@@ -1,798 +1,1046 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Integrated Facility Management & Security Services | ASAP India</title>
+
+    <meta name="description" content="ASAP India provides integrated facility management, housekeeping, security, manpower, and technology-driven services across India.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+    <div class="container header-container">
+
+        <a href="index.html" class="logo">
+            <img src="asap-logo.png" alt="ASAP India">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+
+                <li class="dropdown">
+                    <a href="#services">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="integrated-facility-management.html">Integrated Facility Management</a></li>
+                        <li><a href="manned-guarding.html">Manned Guarding</a></li>
+                        <li><a href="training-and-skill-development.html">Training & Skill Development</a></li>
+                        <li><a href="technology-security-systems.html">Technology & Security Systems</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="#industries">Industries</a></li>
+                <li><a href="#feedback">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <a href="#contact" class="header-btn">
+            Get a Quote <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+</header>
+
+
 <main>
 
-  <!-- SECTION 1: HERO -->
-  <section class="hero" id="home">
-    <span class="hero-orb orb-a"></span>
-    <span class="hero-orb orb-b"></span>
-
-    <div class="hero-slides" id="heroSlides">
-
-      <article class="hero-slide active" aria-hidden="false"
-        style="--hero-image:url('ats-1.jpg')">
-        <div class="hero-photo" style="background-image:url('ats-1.jpg')"></div>
-
-        <div class="container hero-content">
-          <p class="hero-eyebrow"><span></span> Integrated Facility Management · Pan-India</p>
-
-          <h1>Safe, clean and well-run sites — <em>under one accountable partner.</em></h1>
-
-          <p class="hero-copy">
-            Manned guarding, housekeeping, event protection and technical manpower,
-            led by Army veterans and visible to you in real time.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-white" href="#contact">
-              Book a free site survey <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a class="btn-play" href="#services">
-              <i class="fa-solid fa-arrow-down"></i> Explore services
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="hero-slide" aria-hidden="true">
-        <div class="hero-photo" style="background-image:url('HK1.jpg')"></div>
-
-        <div class="container hero-content">
-          <p class="hero-eyebrow"><span></span> People · Process · Performance</p>
-
-          <h1>Every shift. Every detail. <em>Always accountable.</em></h1>
-
-          <p class="hero-copy">
-            Disciplined teams, clear SOPs and proactive supervision that keep
-            workplaces protected, hygienic and operational.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-white" href="#about">
-              Why ASAP <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a class="btn-play" href="#process">
-              <i class="fa-solid fa-arrow-down"></i> How we work
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="hero-slide" aria-hidden="true">
-        <div class="hero-photo" style="background-image:url('t-1.jpg')"></div>
-
-        <div class="container hero-content">
-          <p class="hero-eyebrow"><span></span> Technology-led site management</p>
-
-          <h1>See the work. Track the response. <em>Know you're covered.</em></h1>
-
-          <p class="hero-copy">
-            Live attendance, patrol checkpoints and incident reporting give you
-            a clearer view of site performance.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-white" href="#advantage">
-              Explore our technology <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a class="btn-play" href="#contact">
-              <i class="fa-solid fa-arrow-down"></i> Talk to our team
-            </a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="container hero-controls">
-      <div class="hero-arrows">
-        <button type="button" class="hero-prev" aria-label="Previous slide">
-          <i class="fa-solid fa-arrow-left"></i>
-        </button>
-        <button type="button" class="hero-next" aria-label="Next slide">
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </div>
-
-      <div class="hero-pag">
-        <span id="heroCur">01</span>
-        <span class="line"><i></i></span>
-        <span>03</span>
-      </div>
-    </div>
-
-    <div class="hero-badge">
-      <span class="badge-ico">
-        <i class="fa-solid fa-shield-halved"></i>
-      </span>
-      <div>
-        <small>PSARA licensed</small>
-        <strong>ISO <span>9001:2015</span></strong>
-      </div>
-    </div>
-
-    <div class="container hero-stats">
-      <div class="stats-bar">
-
-        <div class="stat">
-          <span class="stat-ico"><i class="fa-solid fa-trophy"></i></span>
-          <div>
-            <strong data-count="7" data-suffix="+">7+</strong>
-            <small>years serving Indian businesses</small>
-          </div>
-        </div>
-
-        <div class="stat">
-          <span class="stat-ico"><i class="fa-solid fa-location-dot"></i></span>
-          <div>
-            <strong data-count="200" data-suffix="+">200+</strong>
-            <small>sites managed across India</small>
-          </div>
-        </div>
-
-        <div class="stat">
-          <span class="stat-ico"><i class="fa-solid fa-rotate"></i></span>
-          <div>
-            <strong data-count="75" data-suffix="+">75+</strong>
-            <small>clients who renew with us</small>
-          </div>
-        </div>
-
-        <div class="stat">
-          <span class="stat-ico"><i class="fa-solid fa-user-shield"></i></span>
-          <div>
-            <strong data-count="4500" data-suffix="+" data-comma="1">4,500+</strong>
-            <small>trained, verified people on duty</small>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- TRUST STRIP -->
-  <section class="trust-strip">
-    <div class="container trust-inner fade-up">
-      <span><i class="fa-solid fa-certificate"></i> ISO 9001:2015</span>
-      <span><i class="fa-solid fa-shield-halved"></i> PSARA licensed</span>
-      <span><i class="fa-solid fa-handshake"></i> CAPSI member</span>
-      <span><i class="fa-solid fa-headset"></i> 24×7 control room</span>
-      <span><i class="fa-solid fa-indian-rupee-sign"></i> Salaries paid by the 7th</span>
-    </div>
-  </section>
-
-
-  <!-- SECTION 2: SERVICES -->
-  <section class="section deco-dots" id="services">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="fade-up">
-          <p class="eyebrow"><span></span> Our Services</p>
-          <h2>Everything your facility needs. <em>One partner to manage it.</em></h2>
-        </div>
-
-        <p class="fade-up" style="--d:.1s">
-          Start with the service you need today and add more as your site grows —
-          every team runs on the same SOPs, supervisors and reporting.
-        </p>
-      </div>
-
-      <div class="services-grid">
-
-        <a class="service-card fade-up" href="/manned-guarding">
-          <img src="ats-2.jpg" alt="Manned Guarding" loading="lazy">
-          <span class="sc-num">01</span>
-          <div class="sc-body">
-            <h3>Manned Guarding</h3>
-            <p>Verified, licensed guards who protect people, assets and reputation — day and night.</p>
-            <span class="sc-link">Explore guarding <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="service-card fade-up" href="#contact">
-          <img src="HK1.jpg" alt="Housekeeping and Cleaning" loading="lazy">
-          <span class="sc-num">02</span>
-          <div class="sc-body">
-            <h3>Housekeeping &amp; Mechanized Cleaning</h3>
-            <p>Hygiene you can measure, delivered faster with modern machines.</p>
-            <span class="sc-link">Explore housekeeping <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="service-card fade-up" href="/events-executive-protection">
-          <img src="r-1.jpg" alt="Event and Executive Protection" loading="lazy">
-          <span class="sc-num">03</span>
-          <div class="sc-body">
-            <h3>Event &amp; Executive Protection</h3>
-            <p>Crowds managed, VIPs protected, events delivered without incident.</p>
-            <span class="sc-link">Explore event security <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="service-card fade-up" href="#contact">
-          <img src="t-1.jpg" alt="Technical Manpower" loading="lazy">
-          <span class="sc-num">04</span>
-          <div class="sc-body">
-            <h3>Technical Manpower</h3>
-            <p>Skilled electricians, HVAC, DG and BMS operators who keep systems running.</p>
-            <span class="sc-link">Explore technical staffing <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="service-card fade-up" href="/integrated-facility-management">
-          <img src="HK2.jpg" alt="Integrated Facility Management" loading="lazy">
-          <span class="sc-num">05</span>
-          <div class="sc-body">
-            <h3>Integrated Facility Management</h3>
-            <p>All services, one contract, one SLA and one site manager.</p>
-            <span class="sc-link">Explore IFM <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="service-card fade-up" href="/technology-security-systems">
-          <img src="sg-2.jpg" alt="Technology and Command Centre" loading="lazy">
-          <span class="sc-num">06</span>
-          <div class="sc-body">
-            <h3>Technology &amp; Command Centre</h3>
-            <p>Live patrols, attendance and incidents on one dashboard.</p>
-            <span class="sc-link">See the technology <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- SECTION 3: WHY ASAP -->
-  <section class="section section-soft" id="about">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="fade-up">
-          <p class="eyebrow"><span></span> The ASAP difference</p>
-          <h2>Why organisations <em>switch to ASAP</em></h2>
-        </div>
-      </div>
-
-      <div class="why-grid">
-
-        <article class="why-card fade-up" data-n="01">
-          <span class="why-ico"><i class="fa-solid fa-medal"></i></span>
-          <h3>Led by veterans</h3>
-          <p>Army veterans set the standard for discipline, drills and accountability on every site.</p>
-        </article>
-
-        <article class="why-card fade-up" data-n="02">
-          <span class="why-ico"><i class="fa-solid fa-clipboard-check"></i></span>
-          <h3>Audit-ready compliance</h3>
-          <p>Licences, wage registers and statutory records ready whenever your auditor asks.</p>
-        </article>
-
-        <article class="why-card fade-up" data-n="03">
-          <span class="why-ico"><i class="fa-solid fa-users"></i></span>
-          <h3>People who stay</h3>
-          <p>Salaries by the 7th, PF/ESIC and training mean lower attrition and familiar faces at your gate.</p>
-        </article>
-
-        <article class="why-card fade-up" data-n="04">
-          <span class="why-ico"><i class="fa-solid fa-life-ring"></i></span>
-          <h3>Help within reach</h3>
-          <p>A Bolero-based emergency response team and 24×7 control room back every deployment.</p>
-        </article>
-
-        <article class="why-card fade-up" data-n="05">
-          <span class="why-ico"><i class="fa-solid fa-bolt"></i></span>
-          <h3>Fast decisions</h3>
-          <p>Flat decision-making, so your requests are answered by people who can act.</p>
-        </article>
-
-        <article class="why-card fade-up" data-n="06">
-          <span class="why-ico"><i class="fa-solid fa-chart-line"></i></span>
-          <h3>Measured quality</h3>
-          <p>Score cards, audits and quarterly reviews keep standards from slipping.</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- SECTION 4: PROCESS -->
-  <section class="section deco-wave" id="process">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="fade-up">
-          <p class="eyebrow"><span></span> A clear path to better operations</p>
-          <h2>How we take over <em>your site</em></h2>
-        </div>
-      </div>
-
-      <div class="mini-grid">
-
-        <div class="mini-card fade-up">
-          <span class="mini-ico pink"><i class="fa-solid fa-magnifying-glass"></i></span>
-          <div>
-            <h3>Survey</h3>
-            <p>We walk your premises and assess risks, footfall, shifts and service gaps.</p>
-          </div>
-          <b>01</b>
-        </div>
-
-        <div class="mini-card fade-up">
-          <span class="mini-ico violet"><i class="fa-solid fa-drafting-compass"></i></span>
-          <div>
-            <h3>Design</h3>
-            <p>Deployment plan, post orders, SOPs and a transparent cost sheet.</p>
-          </div>
-          <b>02</b>
-        </div>
-
-        <div class="mini-card fade-up">
-          <span class="mini-ico rose"><i class="fa-solid fa-user-check"></i></span>
-          <div>
-            <h3>Recruit &amp; train</h3>
-            <p>Background-verified, medically fit staff trained for your site.</p>
-          </div>
-          <b>03</b>
-        </div>
-
-        <div class="mini-card fade-up">
-          <span class="mini-ico green"><i class="fa-solid fa-truck-fast"></i></span>
-          <div>
-            <h3>Mobilise</h3>
-            <p>Phased takeover from your current vendor with no coverage gaps.</p>
-          </div>
-          <b>04</b>
-        </div>
-
-        <div class="mini-card fade-up">
-          <span class="mini-ico pink"><i class="fa-solid fa-eye"></i></span>
-          <div>
-            <h3>Supervise</h3>
-            <p>Day and night checks, live dashboards and monthly MIS.</p>
-          </div>
-          <b>05</b>
-        </div>
-
-        <div class="mini-card featured fade-up">
-          <span class="mini-ico white"><i class="fa-solid fa-arrow-trend-up"></i></span>
-          <div>
-            <h3>Improve</h3>
-            <p>Quarterly reviews against agreed SLAs and your feedback.</p>
-          </div>
-          <b>06</b>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- SECTION 5: INDUSTRIES -->
-  <section class="section section-soft" id="industries">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="fade-up">
-          <p class="eyebrow"><span></span> Where we work</p>
-          <h2>Expertise shaped by <em>your sector</em></h2>
-        </div>
-      </div>
-
-      <div class="industry-grid">
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="HK2.jpg" alt="Healthcare" loading="lazy">
-          <div class="ind-cap"><strong>Healthcare</strong><span>Infection-aware cleaning and calm, controlled patient areas.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="ats-3.jpg" alt="Education" loading="lazy">
-          <div class="ind-cap"><strong>Education</strong><span>Safe campuses where students and staff are known at the gate.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="r-1.jpg" alt="Hospitality" loading="lazy">
-          <div class="ind-cap"><strong>Hospitality</strong><span>Discreet security and spotless spaces that guests notice.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="ats-4.jpg" alt="Manufacturing and Warehousing" loading="lazy">
-          <div class="ind-cap"><strong>Manufacturing &amp; Warehousing</strong><span>Protected perimeters and uninterrupted 24×7 operations.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="sg-2.jpg" alt="Real Estate" loading="lazy">
-          <div class="ind-cap"><strong>Real Estate &amp; Residential</strong><span>Secure sites from construction to handover and beyond.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="ats-1.jpg" alt="Government and Defence" loading="lazy">
-          <div class="ind-cap"><strong>Government &amp; Defence</strong><span>Disciplined, compliant teams for high-security campuses.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="t-2.jpg" alt="Corporate and BFSI" loading="lazy">
-          <div class="ind-cap"><strong>Corporate &amp; BFSI</strong><span>Professional front lines for offices and branches.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-        <a class="industry-card fade-up" href="#contact">
-          <img src="r-2.jpg" alt="Events and Venues" loading="lazy">
-          <div class="ind-cap"><strong>Events &amp; Venues</strong><span>Scalable teams for one night or a whole season.</span></div>
-          <b><i class="fa-solid fa-arrow-right"></i></b>
-        </a>
-
-      </div>
-
-      <div class="center-action fade-up">
-        <a class="btn btn-outline" href="#contact">
-          See all industries <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- SECTION 6: TECHNOLOGY -->
-  <section class="advantage-wrap" id="advantage">
-    <div class="container">
-
-      <div class="advantage fade-up">
-
-        <div class="advantage-intro">
-          <p class="eyebrow light"><span></span> Technology &amp; command centre</p>
-
-          <h2>Know your site is covered — <em>without being there.</em></h2>
-
-          <p>
-            Every round, checklist and incident is logged on our patrol and
-            reporting platform, so you see proof instead of promises.
-          </p>
-
-          <a class="btn btn-white btn-sm" href="/technology-security-systems">
-            See how it works <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <div class="advantage-features">
-
-          <div><i class="fa-solid fa-qrcode"></i><h4>QR checkpoints with GPS geo-fencing</h4></div>
-          <div><i class="fa-solid fa-face-smile"></i><h4>Face-recognition attendance</h4></div>
-          <div><i class="fa-solid fa-bell"></i><h4>Real-time incident alerts</h4></div>
-          <div><i class="fa-solid fa-chart-column"></i><h4>Monthly MIS for every site</h4></div>
-          <div><i class="fa-solid fa-headset"></i><h4>24×7 control room</h4></div>
-          <div><i class="fa-solid fa-truck-medical"></i><h4>Emergency response team</h4></div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- SECTION 7: CLIENTS AND SITES -->
-  <section class="section deco-dots" id="clients">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="fade-up">
-          <p class="eyebrow"><span></span> Clients &amp; sites</p>
-          <h2>Trusted at sites that cannot <em>afford a lapse.</em></h2>
-        </div>
-
-        <p class="fade-up" style="--d:.1s">
-          From corporate offices to large public venues, we are trusted to deliver excellence.
-        </p>
-      </div>
-
-      <div class="presence">
-
-        <div class="presence-row1">
-
-          <a class="pres-card pres-big fade-up" href="#contact">
-            <img src="ats-1.jpg" alt="Government and defence campuses" loading="lazy">
-            <div class="pres-cap">
-              <small>01 · Campuses</small>
-              <strong>Government &amp; Defence Campuses</strong>
-              <span>Disciplined, compliant teams for high-security campuses.</span>
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-section">
+
+    <div class="hero-slider">
+
+        <div class="hero-slide active" style="background-image:url('ats-1.jpg')">
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <span class="eyebrow">YOUR TRUSTED SERVICE PARTNER</span>
+
+                <h1>
+                    Integrated Facility Management
+                    <span>& Security Solutions</span>
+                </h1>
+
+                <p>
+                    Creating safer, smarter and more efficient workplaces
+                    through professional facility management and security services.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#services" class="btn-primary">
+                        Explore Our Services <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#contact" class="btn-outline">
+                        Talk to Our Team
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <span><i class="fa-solid fa-shield-halved"></i> Trusted Professionals</span>
+                    <span><i class="fa-solid fa-clock"></i> 24/7 Support</span>
+                    <span><i class="fa-solid fa-building"></i> Pan India Presence</span>
+                </div>
             </div>
-            <b class="arrow"><i class="fa-solid fa-arrow-right"></i></b>
-          </a>
+        </div>
 
-          <a class="pres-card pres-small fade-up" href="#contact">
-            <img src="r-1.jpg" alt="Hotels and venues" loading="lazy">
-            <div class="pres-cap">
-              <small>02 · Hospitality</small>
-              <strong>Hotels &amp; Venues</strong>
+
+        <div class="hero-slide" style="background-image:url('HK1.jpg')">
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <span class="eyebrow">SMARTER FACILITY MANAGEMENT</span>
+
+                <h1>
+                    Complete Workplace
+                    <span>Management Solutions</span>
+                </h1>
+
+                <p>
+                    From housekeeping to integrated facility operations,
+                    we help organisations maintain productive environments.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#services" class="btn-primary">
+                        Discover Services <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn-outline">Contact Us</a>
+                </div>
             </div>
-            <b class="arrow"><i class="fa-solid fa-arrow-right"></i></b>
-          </a>
+        </div>
+
+
+        <div class="hero-slide" style="background-image:url('t-1.jpg')">
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <span class="eyebrow">PEOPLE. PROCESS. PERFORMANCE.</span>
+
+                <h1>
+                    Professional Security
+                    <span>& Workforce Solutions</span>
+                </h1>
+
+                <p>
+                    Skilled teams, professional supervision and dependable
+                    service delivery for businesses across industries.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">
+                        Connect With Us <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <button class="hero-arrow hero-prev" aria-label="Previous slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="hero-arrow hero-next" aria-label="Next slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="hero-dots"></div>
+
+    </div>
+</section>
+
+
+<!-- ================= STATS SECTION ================= -->
+<section class="stats-section">
+    <div class="container stats-grid">
+
+        <div class="stat-item">
+            <div class="stat-number">7+</div>
+            <p>Years of Experience</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">200+</div>
+            <p>Sites Managed</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">75+</div>
+            <p>Renewing Clients</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">4,500+</div>
+            <p>Trained Professionals</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= TRUST STRIP ================= -->
+<section class="trust-strip">
+    <div class="container trust-strip-inner">
+
+        <div class="trust-item">
+            <i class="fa-solid fa-certificate"></i>
+            <span>ISO 9001:2015</span>
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>PSARA Compliant</span>
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-users"></i>
+            <span>CAPSI Association</span>
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-headset"></i>
+            <span>24/7 Control Room</span>
+        </div>
+
+        <div class="trust-item">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Timely Salary Management</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+<section class="about-section section-padding" id="about">
+    <div class="container about-grid">
+
+        <div class="about-images">
+            <div class="about-main-image">
+                <img src="ats-2.jpg" alt="ASAP India professional facility management team">
+            </div>
+
+            <div class="about-experience">
+                <strong>7+</strong>
+                <span>Years of Excellence</span>
+            </div>
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT ASAP INDIA</span>
+
+            <h2>
+                Delivering Excellence Through
+                <span>People, Process & Technology</span>
+            </h2>
+
+            <p>
+                ASAP India is committed to delivering reliable, professional
+                and integrated facility management and security services.
+                We help businesses create safe, clean and productive
+                environments through skilled manpower, structured processes
+                and dependable supervision.
+            </p>
+
+            <p>
+                Our approach combines trained professionals, operational
+                discipline and technology-enabled management to meet the
+                evolving needs of modern organisations.
+            </p>
+
+            <div class="about-points">
+                <div><i class="fa-solid fa-circle-check"></i> Professional Workforce</div>
+                <div><i class="fa-solid fa-circle-check"></i> Quality-Driven Operations</div>
+                <div><i class="fa-solid fa-circle-check"></i> Client-Focused Approach</div>
+                <div><i class="fa-solid fa-circle-check"></i> Reliable Service Delivery</div>
+            </div>
+
+            <a href="#contact" class="btn-primary">
+                Know More About Us <i class="fa-solid fa-arrow-right"></i>
+            </a>
 
         </div>
 
-        <div class="presence-row2">
+    </div>
+</section>
 
-          <a class="pres-card pres-sm fade-up" href="#contact">
-            <img src="ats-3.jpg" alt="Education" loading="lazy">
-            <div class="pres-cap"><small>03</small><strong>Education</strong></div>
-            <b class="arrow"><i class="fa-solid fa-arrow-right"></i></b>
-          </a>
 
-          <a class="pres-card pres-sm fade-up" href="#contact">
-            <img src="HK2.jpg" alt="Healthcare" loading="lazy">
-            <div class="pres-cap"><small>04</small><strong>Healthcare</strong></div>
-            <b class="arrow"><i class="fa-solid fa-arrow-right"></i></b>
-          </a>
+<!-- ================= SERVICES SECTION ================= -->
+<section class="services-section section-padding" id="services">
+    <div class="container">
 
-          <a class="pres-card pres-sm fade-up" href="#contact">
-            <img src="t-2.jpg" alt="Corporate and BFSI" loading="lazy">
-            <div class="pres-cap"><small>05</small><strong>Corporate &amp; BFSI</strong></div>
-            <b class="arrow"><i class="fa-solid fa-arrow-right"></i></b>
-          </a>
+        <div class="section-heading text-center">
+            <span class="section-tag">WHAT WE DO</span>
+            <h2>Our <span>Services</span></h2>
+            <p>
+                Comprehensive solutions designed to keep your workplace
+                secure, efficient, clean and professionally managed.
+            </p>
+        </div>
 
-          <a class="pres-card pres-sm fade-up" href="#contact">
-            <img src="sg-2.jpg" alt="Real Estate and Residential" loading="lazy">
-            <div class="pres-cap"><small>06</small><strong>Real Estate &amp; Residential</strong></div>
-            <b class="arrow"><i class="fa-solid fa-arrow-right"></i></b>
-          </a>
+        <div class="services-grid">
+
+            <article class="service-card">
+                <div class="service-image">
+                    <img src="ats-2.jpg" alt="Integrated facility management">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+                    <h3>Integrated Facility Management</h3>
+                    <p>
+                        End-to-end facility operations with coordinated
+                        manpower, maintenance and professional supervision.
+                    </p>
+                    <a href="integrated-facility-management.html">
+                        Explore Service <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+
+            <article class="service-card">
+                <div class="service-image">
+                    <img src="HK1.jpg" alt="Housekeeping and mechanized cleaning">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fa-solid fa-broom"></i></div>
+                    <h3>Housekeeping & Mechanized Cleaning</h3>
+                    <p>
+                        Professional cleaning and housekeeping services
+                        designed to maintain hygienic workplaces.
+                    </p>
+                    <a href="integrated-facility-management.html">
+                        Explore Service <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+
+            <article class="service-card">
+                <div class="service-image">
+                    <img src="r-1.jpg" alt="Manned guarding and security services">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Manned Guarding</h3>
+                    <p>
+                        Trained security personnel to help protect your
+                        people, property and business operations.
+                    </p>
+                    <a href="manned-guarding.html">
+                        Explore Service <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+
+            <article class="service-card">
+                <div class="service-image">
+                    <img src="t-1.jpg" alt="Training and skill development">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Training & Skill Development</h3>
+                    <p>
+                        Structured training programmes to improve
+                        workforce skills, awareness and service quality.
+                    </p>
+                    <a href="training-and-skill-development.html">
+                        Explore Service <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+
+            <article class="service-card">
+                <div class="service-image">
+                    <img src="HK2.jpg" alt="Workplace support services">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fa-solid fa-people-group"></i></div>
+                    <h3>Workforce & Support Services</h3>
+                    <p>
+                        Dependable manpower and support solutions aligned
+                        with organisational requirements.
+                    </p>
+                    <a href="integrated-facility-management.html">
+                        Explore Service <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+
+            <article class="service-card">
+                <div class="service-image">
+                    <img src="sg-2.jpg" alt="Technology and security systems">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                    <h3>Technology & Security Systems</h3>
+                    <p>
+                        Technology-enabled security solutions for improved
+                        monitoring, visibility and operational control.
+                    </p>
+                    <a href="technology-security-systems.html">
+                        Explore Service <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
 
         </div>
-      </div>
 
-      <div class="client-wall fade-up">
-        <p>Our teams are deployed at</p>
+    </div>
+</section>
+
+
+<!-- ================= WHY ASAP ================= -->
+<section class="why-section section-padding" id="advantage">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">THE ASAP ADVANTAGE</span>
+            <h2>Why Choose <span>ASAP India?</span></h2>
+            <p>
+                We focus on dependable service delivery, professional
+                management and long-term client relationships.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-user-check"></i></div>
+                <h3>Trained Professionals</h3>
+                <p>
+                    Skilled and trained teams supported by structured
+                    onboarding and supervision.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                <h3>Quality Assurance</h3>
+                <p>
+                    Defined processes and regular monitoring to support
+                    consistent service standards.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+                <h3>Dedicated Support</h3>
+                <p>
+                    Responsive operational support to address client
+                    requirements and service concerns.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>Technology Integration</h3>
+                <p>
+                    Technology-assisted systems that support visibility,
+                    coordination and accountability.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-handshake"></i></div>
+                <h3>Client Partnership</h3>
+                <p>
+                    A collaborative approach focused on understanding
+                    each client's operational needs.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Continuous Improvement</h3>
+                <p>
+                    Regular reviews and process improvements to enhance
+                    service delivery over time.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= PROCESS SECTION ================= -->
+<section class="process-section section-padding">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">HOW WE WORK</span>
+            <h2>Our Service <span>Delivery Process</span></h2>
+            <p>
+                A structured approach that brings planning, execution
+                and continuous improvement together.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <span class="process-number">01</span>
+                <div class="process-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>Survey & Assessment</h3>
+                <p>
+                    Understand the site, operational requirements,
+                    challenges and service expectations.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <span class="process-number">02</span>
+                <div class="process-icon"><i class="fa-solid fa-list-check"></i></div>
+                <h3>Planning & Design</h3>
+                <p>
+                    Develop a suitable service plan, workforce structure
+                    and operational framework.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <span class="process-number">03</span>
+                <div class="process-icon"><i class="fa-solid fa-people-group"></i></div>
+                <h3>Recruit & Mobilise</h3>
+                <p>
+                    Deploy suitable personnel and establish the required
+                    operational arrangements.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <span class="process-number">04</span>
+                <div class="process-icon"><i class="fa-solid fa-eye"></i></div>
+                <h3>Supervise & Monitor</h3>
+                <p>
+                    Monitor operations, review performance and coordinate
+                    with client representatives.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <span class="process-number">05</span>
+                <div class="process-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Review & Improve</h3>
+                <p>
+                    Evaluate outcomes and identify opportunities for
+                    continuous service improvement.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= INDUSTRIES SECTION ================= -->
+<section class="industries-section section-padding" id="industries">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">INDUSTRIES WE SERVE</span>
+            <h2>Solutions Across <span>Industries</span></h2>
+            <p>
+                Flexible facility management and security services
+                for diverse business environments.
+            </p>
+        </div>
+
+        <div class="industries-grid">
+
+            <div class="industry-card">
+                <img src="HK2.jpg" alt="Corporate offices">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-building"></i>
+                    <h3>Corporate Offices</h3>
+                </div>
+            </div>
+
+            <div class="industry-card">
+                <img src="ats-3.jpg" alt="Industrial facilities">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-industry"></i>
+                    <h3>Industrial Facilities</h3>
+                </div>
+            </div>
+
+            <div class="industry-card">
+                <img src="r-1.jpg" alt="Residential complexes">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-house"></i>
+                    <h3>Residential Complexes</h3>
+                </div>
+            </div>
+
+            <div class="industry-card">
+                <img src="ats-4.jpg" alt="Educational institutions">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-school"></i>
+                    <h3>Educational Institutions</h3>
+                </div>
+            </div>
+
+            <div class="industry-card">
+                <img src="sg-2.jpg" alt="Commercial establishments">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-store"></i>
+                    <h3>Commercial Establishments</h3>
+                </div>
+            </div>
+
+            <div class="industry-card">
+                <img src="ats-1.jpg" alt="Healthcare facilities">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-hospital"></i>
+                    <h3>Healthcare Facilities</h3>
+                </div>
+            </div>
+
+            <div class="industry-card">
+                <img src="t-2.jpg" alt="Hospitality sector">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-hotel"></i>
+                    <h3>Hospitality</h3>
+                </div>
+            </div>
+
+            <div class="industry-card">
+                <img src="r-2.jpg" alt="Infrastructure projects">
+                <div class="industry-overlay">
+                    <i class="fa-solid fa-city"></i>
+                    <h3>Infrastructure Projects</h3>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= TECHNOLOGY SECTION ================= -->
+<section class="technology-section section-padding">
+    <div class="container technology-grid">
+
+        <div class="technology-content">
+            <span class="section-tag">SMARTER OPERATIONS</span>
+
+            <h2>
+                Technology That Supports
+                <span>Better Service Delivery</span>
+            </h2>
+
+            <p>
+                We believe effective facility management combines
+                professional people, well-defined processes and
+                appropriate technology.
+            </p>
+
+            <div class="technology-features">
+
+                <div class="technology-feature">
+                    <div class="technology-icon">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <div>
+                        <h3>Security Monitoring</h3>
+                        <p>Technology-assisted monitoring and security coordination.</p>
+                    </div>
+                </div>
+
+                <div class="technology-feature">
+                    <div class="technology-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h3>Digital Reporting</h3>
+                        <p>Digital support for operational reporting and coordination.</p>
+                    </div>
+                </div>
+
+                <div class="technology-feature">
+                    <div class="technology-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div>
+                        <h3>Performance Tracking</h3>
+                        <p>Structured review of service delivery and performance.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="technology-security-systems.html" class="btn-primary">
+                Explore Technology Solutions <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="technology-image">
+            <img src="sg-2.jpg" alt="ASAP India technology-enabled security operations">
+            <div class="technology-image-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Technology-Enabled Operations</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CLIENT PRESENCE ================= -->
+<section class="clients-section section-padding">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">OUR CLIENT PRESENCE</span>
+            <h2>Building Trust Through <span>Partnerships</span></h2>
+            <p>
+                We value every client relationship and work towards
+                delivering consistent service experiences.
+            </p>
+        </div>
+
+        <div class="client-gallery">
+
+            <div class="client-gallery-item">
+                <img src="ats-1.jpg" alt="ASAP India service operations">
+            </div>
+
+            <div class="client-gallery-item">
+                <img src="HK1.jpg" alt="ASAP India facility management">
+            </div>
+
+            <div class="client-gallery-item">
+                <img src="t-1.jpg" alt="ASAP India workforce">
+            </div>
+
+            <div class="client-gallery-item">
+                <img src="sg-2.jpg" alt="ASAP India security operations">
+            </div>
+
+        </div>
 
         <div class="client-chips">
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Air Headquarters (Vayu Bhawan)</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Holiday Inn Gurgaon NH8</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Haier Appliances Noida</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Santosh Medical College</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Directorate of Education Delhi</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Bihar Education Department</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Kendriya Vidyalaya</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Army Public School Ayodhya</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> ATS Noida projects</span>
-          <span class="client-chip"><i class="fa-solid fa-circle-check"></i> Park Ascent Hotel</span>
-        </div>
-      </div>
-
-      <div class="presence-cta fade-up">
-        <div>
-          <h3>Want your site on this list?</h3>
-          <p>Book a free site survey — our team will respond within one business day.</p>
+            <span>Corporate</span>
+            <span>Industrial</span>
+            <span>Residential</span>
+            <span>Healthcare</span>
+            <span>Education</span>
+            <span>Commercial</span>
         </div>
 
-        <a class="btn btn-primary" href="#contact">
-          Book a free site survey <i class="fa-solid fa-arrow-right"></i>
+    </div>
+</section>
+
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials-section section-padding" id="feedback">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">CLIENT EXPERIENCES</span>
+            <h2>What Our <span>Clients Say</span></h2>
+            <p>
+                Strong partnerships are built through communication,
+                accountability and dependable service.
+            </p>
+        </div>
+
+        <div class="testimonial-slider">
+
+            <div class="testimonial-track">
+
+                <article class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>
+                        "The team has demonstrated a professional approach
+                        towards service coordination and day-to-day operations."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">C</div>
+                        <div>
+                            <h4>Corporate Client</h4>
+                            <span>Facility Management</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>
+                        "We appreciate the team's responsiveness and their
+                        focus on maintaining service standards."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">I</div>
+                        <div>
+                            <h4>Industry Representative</h4>
+                            <span>Industrial Operations</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>
+                        "The workforce coordination and supervision have
+                        been important aspects of our service experience."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <h4>Management Representative</h4>
+                            <span>Workplace Services</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="testimonial-controls">
+                <button class="testimonial-prev" aria-label="Previous testimonial">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <button class="testimonial-next" aria-label="Next testimonial">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CREDENTIALS ================= -->
+<section class="credentials-section section-padding">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag">OUR COMMITMENT</span>
+            <h2>Professional Standards & <span>Compliance</span></h2>
+            <p>
+                We emphasise responsible operations, workforce practices
+                and compliance with applicable requirements.
+            </p>
+        </div>
+
+        <div class="credentials-grid">
+
+            <div class="credential-card">
+                <div class="credential-icon">
+                    <i class="fa-solid fa-certificate"></i>
+                </div>
+                <h3>ISO 9001:2015</h3>
+                <p>Quality management standards.</p>
+            </div>
+
+            <div class="credential-card">
+                <div class="credential-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>PSARA</h3>
+                <p>Private security regulatory compliance.</p>
+            </div>
+
+            <div class="credential-card">
+                <div class="credential-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>CAPSI</h3>
+                <p>Industry association and engagement.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= CAREERS ================= -->
+<section class="careers-section" style="background-image:url('ats-4.jpg')">
+    <div class="careers-overlay"></div>
+
+    <div class="container careers-content">
+        <span class="section-tag">BUILD YOUR FUTURE WITH US</span>
+
+        <h2>
+            Grow Your Career
+            <span>With ASAP India</span>
+        </h2>
+
+        <p>
+            Be part of a professional team that values skills,
+            responsibility, teamwork and continuous development.
+        </p>
+
+        <a href="mailto:info@asapservicesindia.com?subject=Career%20Enquiry" class="btn-primary">
+            Explore Opportunities <i class="fa-solid fa-arrow-right"></i>
         </a>
-      </div>
+    </div>
+</section>
+
+
+<!-- ================= CTA ================= -->
+<section class="cta-section">
+    <div class="container cta-container">
+
+        <div class="cta-content">
+            <span class="section-tag">LET'S WORK TOGETHER</span>
+            <h2>Looking for a Reliable Facility Management Partner?</h2>
+            <p>
+                Discuss your requirements with our team and explore
+                a service solution aligned with your organisation.
+            </p>
+        </div>
+
+        <div class="cta-actions">
+            <a href="#contact" class="btn-light">
+                Request a Consultation <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="tel:+919899192639" class="cta-phone">
+                <i class="fa-solid fa-phone"></i>
+                +91 98991 92639
+            </a>
+        </div>
 
     </div>
-  </section>
-
-
-  <!-- CLIENT FEEDBACK -->
-  <section class="section-tight tm-section" id="feedback">
-
-    <div class="container tm-head fade-up">
-      <p class="eyebrow"><span></span> Client feedback</p>
-      <h2 class="h2-inline">Good partnerships <em>show in the details.</em></h2>
-    </div>
-
-    <div class="tm-row" aria-label="Client feedback">
-      <div class="tm-track">
-
-        <!-- First set -->
-        <article class="tm-card">
-          <i class="fa-solid fa-quote-right tm-quote"></i>
-          <div class="tm-stars">★★★★★</div>
-          <p>Guards are on time, well groomed and know their drill. The supervisor’s surprise night checks have made our gate far more disciplined than before.</p>
-          <footer>
-            <span class="tm-avatar"><i class="fa-solid fa-building"></i></span>
-            <div><strong>Facility Head</strong><small>Corporate Office · Gurugram</small></div>
-            <em class="tm-tag">Manned Guarding</em>
-          </footer>
-        </article>
-
-        <article class="tm-card">
-          <i class="fa-solid fa-quote-right tm-quote"></i>
-          <div class="tm-stars">★★★★★</div>
-          <p>Housekeeping quality improved within the first month. Mechanised cleaning of the lobby and parking floors has reduced complaints from our tenants.</p>
-          <footer>
-            <span class="tm-avatar"><i class="fa-solid fa-broom"></i></span>
-            <div><strong>Property Manager</strong><small>Commercial Complex · Delhi NCR</small></div>
-            <em class="tm-tag">Housekeeping</em>
-          </footer>
-        </article>
-
-        <article class="tm-card">
-          <i class="fa-solid fa-quote-right tm-quote"></i>
-          <div class="tm-stars">★★★★★</div>
-          <p>The transition from our earlier vendor was smooth. There was no gap in coverage, and the deployment plan was shared well before day one.</p>
-          <footer>
-            <span class="tm-avatar"><i class="fa-solid fa-industry"></i></span>
-            <div><strong>Admin Head</strong><small>Manufacturing Unit · Manesar</small></div>
-            <em class="tm-tag">Integrated FM</em>
-          </footer>
-        </article>
-
-        <article class="tm-card">
-          <i class="fa-solid fa-quote-right tm-quote"></i>
-          <div class="tm-stars">★★★★★</div>
-          <p>The live patrol dashboard gives us proof of every round. During our internal audit we could show checkpoint logs without chasing anyone.</p>
-          <footer>
-            <span class="tm-avatar"><i class="fa-solid fa-warehouse"></i></span>
-            <div><strong>Security Manager</strong><small>Warehouse &amp; Logistics</small></div>
-            <em class="tm-tag">Technology</em>
-          </footer>
-        </article>
-
-        <article class="tm-card">
-          <i class="fa-solid fa-quote-right tm-quote"></i>
-          <div class="tm-stars">★★★★★</div>
-          <p>Crowd and VIP movement at our annual event were handled calmly. The team coordinated with our staff and the venue throughout.</p>
-          <footer>
-            <span class="tm-avatar"><i class="fa-solid fa-champagne-glasses"></i></span>
-            <div><strong>Events Head</strong><small>Hospitality Group</small></div>
-            <em class="tm-tag">Event Protection</em>
-          </footer>
-        </article>
-
-        <!-- Duplicate cards for continuous scrolling -->
-        <article class="tm-card" aria-hidden="true">
-          <i class="fa-solid fa-quote-right tm-quote"></i>
-          <div class="tm-stars">★★★★★</div>
-          <p>Guards are on time, well groomed and know their drill. The supervisor’s surprise night checks have made our gate far more disciplined than before.</p>
-          <footer>
-            <span class="tm-avatar"><i class="fa-solid fa-building"></i></span>
-            <div><strong>Facility Head</strong><small>Corporate Office · Gurugram</small></div>
-            <em class="tm-tag">Manned Guarding</em>
-          </footer>
-        </article>
-
-        <article class="tm-card" aria-hidden="true">
-          <i class="fa-solid fa-quote-right tm-quote"></i>
-          <div class="tm-stars">★★★★★</div>
-          <p>Housekeeping quality improved within the first month. Mechanised cleaning of the lobby and parking floors has reduced complaints from our tenants.</p>
-          <footer>
-            <span class="tm-avatar"><i class="fa-solid fa-broom"></i></span>
-            <div><strong>Property Manager</strong><small>Commercial Complex · Delhi NCR</small></div>
-            <em class="tm-tag">Housekeeping</em>
-          </footer>
-        </article>
-
-      </div>
-    </div>
-
-    <p class="container" style="font-size:12px;color:#777;margin-top:15px;">
-      Note: Sample testimonial content for design preview. Replace with verified,
-      client-approved feedback before publishing.
-    </p>
-
-  </section>
-
-
-  <!-- SECTION 8: CREDENTIALS -->
-  <section class="section" id="credentials">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="fade-up">
-          <p class="eyebrow"><span></span> Credentials &amp; compliance</p>
-          <h2>Standards you can <em>count on.</em></h2>
-        </div>
-      </div>
-
-      <div class="cred-grid">
-
-        <div class="cred-card fade-up">
-          <span class="cred-ico"><i class="fa-solid fa-certificate"></i></span>
-          <b>ISO 9001:2015</b>
-          <span>Quality management certification</span>
-        </div>
-
-        <div class="cred-card fade-up">
-          <span class="cred-ico"><i class="fa-solid fa-shield-halved"></i></span>
-          <b>PSARA Licences</b>
-          <span>Haryana, Delhi, Uttar Pradesh and Rajasthan</span>
-        </div>
-
-        <div class="cred-card fade-up">
-          <span class="cred-ico"><i class="fa-solid fa-handshake"></i></span>
-          <b>CAPSI Member</b>
-          <span>Central Association of Private Security Industry</span>
-        </div>
-
-        <div class="cred-card fade-up">
-          <span class="cred-ico"><i class="fa-solid fa-trophy"></i></span>
-          <b>India Business Awards</b>
-          <span>Emerging Business of the Year (Security)</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- SECTION 9: CAREERS -->
-  <section class="section-tight" id="careers">
-    <div class="container">
-
-      <div class="banner banner-careers fade-up">
-
-        <div class="banner-img">
-          <img src="ats-4.jpg" alt="ASAP team" loading="lazy">
-        </div>
-
-        <div class="banner-copy">
-          <small>CAREERS AT ASAP</small>
-
-          <h2>Serve with pride. Get paid on time.</h2>
-
-          <p>
-            Join 4,500+ guards, housekeeping staff and technicians
-            who build their careers with ASAP.
-          </p>
-
-          <a class="btn btn-pink btn-sm"
-             href="mailto:info@asapservicesindia.com?subject=Career%20enquiry">
-            See open jobs <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- SECTION 10: CLOSING CTA -->
-  <section class="closing-cta" id="contact">
-    <div class="container">
-
-      <div class="closing-inner fade-up">
-
-        <div class="closing-copy">
-          <p class="eyebrow light"><span></span> Let's work together</p>
-
-          <h2>
-            Let’s make your site safer, cleaner and
-            <em>easier to run.</em>
-          </h2>
-
-          <p>
-            Book a free site survey — our team will respond within one business day.
-          </p>
-        </div>
-
-        <div class="closing-actions">
-
-          <a class="btn btn-white"
-             href="mailto:info@asapservicesindia.com?subject=Book%20a%20free%20site%20survey">
-            Book a site survey <i class="fa-solid fa-arrow-right"></i>
-          </a>
-
-          <a class="call-link" href="tel:+919899192639">
-            <i class="fa-solid fa-phone-volume"></i>
-            <span>
-              Call 24×7
-              <strong>+91 98991 92639</strong>
-            </span>
-          </a>
-
-        </div>
-
-      </div>
-    </div>
-  </section>
+</section>
 
 </main>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer" id="contact">
+
+    <div class="container footer-grid">
+
+        <div class="footer-about">
+            <a href="index.html" class="footer-logo">
+                <img src="logo.jpg" alt="ASAP India">
+            </a>
+
+            <p>
+                ASAP India delivers integrated facility management,
+                professional security and workforce solutions with
+                a focus on people, process and performance.
+            </p>
+
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#industries">Industries</a></li>
+                <li><a href="#feedback">Testimonials</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+
+
+        <div class="footer-links">
+            <h3>Our Services</h3>
+            <ul>
+                <li><a href="integrated-facility-management.html">Integrated Facility Management</a></li>
+                <li><a href="manned-guarding.html">Manned Guarding</a></li>
+                <li><a href="training-and-skill-development.html">Training & Skill Development</a></li>
+                <li><a href="technology-security-systems.html">Technology & Security Systems</a></li>
+            </ul>
+        </div>
+
+
+        <div class="footer-contact">
+            <h3>Contact Information</h3>
+
+            <div class="footer-contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>
+                    Unit No. 105, Vipul Business Park,
+                    Sohna Road, Gurugram – 122018,
+                    Haryana, India
+                </p>
+            </div>
+
+            <div class="footer-contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <a href="mailto:info@asapservicesindia.com">
+                    info@asapservicesindia.com
+                </a>
+            </div>
+
+            <div class="footer-contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:+919899192639">+91 98991 92639</a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+            <p>© <span id="currentYear"></span> ASAP India. All Rights Reserved.</p>
+            <p>Integrated Facility Management & Security Services</p>
+        </div>
+    </div>
+
+</footer>
+
+
+<!-- ================= FLOATING WHATSAPP ================= -->
+<a href="https://wa.me/919899192639"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script src="script.js"></script>
+
+<script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
