@@ -1,131 +1,150 @@
-// ASAP homepage interactions
-document.addEventListener("DOMContentLoaded", () => {
-  const header = document.getElementById("siteHeader");
-  const toggle = document.getElementById("menuToggle");
-  const nav = document.getElementById("mainNav");
+// public/website/js/script.js
+(function () {
+  // enable animation styles only when JS is running
+  document.documentElement.classList.add('js');
 
-  const updateHeader = () => header.classList.toggle("scrolled", window.scrollY > 35);
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
+  document.addEventListener('DOMContentLoaded', function () {
+    var isMobile = function () { return window.innerWidth <= 900; };
 
-  toggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Toggle navigation");
-  });
+    // ---- scroll progress bar ----
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    document.body.appendChild(bar);
 
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  const slides = [...document.querySelectorAll(".hero-slide")];
-  const current = document.querySelector(".current-slide");
-  const progress = document.querySelector(".pagination-line i");
-  let active = 0;
-  let timer;
-
-  function showSlide(index) {
-    active = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle("active", i === active));
-    current.textContent = String(active + 1).padStart(2, "0");
-    progress.style.width = `${((active + 1) / slides.length) * 100}%`;
-  }
-  function restartTimer() {
-    clearInterval(timer);
-    timer = setInterval(() => showSlide(active + 1), 6500);
-  }
-  document.querySelector(".slide-prev").addEventListener("click", () => {
-    showSlide(active - 1);
-    restartTimer();
-  });
-  document.querySelector(".slide-next").addEventListener("click", () => {
-    showSlide(active + 1);
-    restartTimer();
-  });
-  showSlide(0);
-  restartTimer();
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Gentle reveal animation for content blocks
-  const revealItems = document.querySelectorAll(
-    ".service-card, .process-grid article, .industry-card, .why-points article, .testimonial-grid blockquote"
-  );
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
+    // ---- Mobile menu + Services dropdown ----
+    var toggle = document.getElementById('menuToggle');
+    var nav = document.getElementById('mainNav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
       });
-    }, { threshold: 0.12 });
-    revealItems.forEach(item => {
-      item.classList.add("will-reveal");
-      observer.observe(item);
-    });
-  }
-
-
-  // Five-card testimonial carousel: auto-advance, arrows and dots
-  const track = document.querySelector(".testimonial-track");
-  const cards = [...document.querySelectorAll(".testimonial-card")];
-  const dotsWrap = document.querySelector(".testimonial-dots");
-  const prevTestimonial = document.querySelector(".testimonial-prev");
-  const nextTestimonial = document.querySelector(".testimonial-next");
-  let testimonialIndex = 0;
-  let testimonialTimer;
-
-  const visibleTestimonials = () => window.innerWidth <= 650 ? 1 : window.innerWidth <= 900 ? 2 : 3;
-  const maxTestimonialIndex = () => Math.max(0, cards.length - visibleTestimonials());
-
-  function renderTestimonials() {
-    if (!track || !cards.length) return;
-    testimonialIndex = Math.min(testimonialIndex, maxTestimonialIndex());
-    const gap = 16;
-    const cardWidth = cards[0].getBoundingClientRect().width;
-    track.style.transform = `translateX(-${testimonialIndex * (cardWidth + gap)}px)`;
-    [...dotsWrap.children].forEach((dot, i) => dot.classList.toggle("active", i === testimonialIndex));
-  }
-
-  function buildTestimonialDots() {
-    if (!dotsWrap) return;
-    dotsWrap.innerHTML = "";
-    for (let i = 0; i <= maxTestimonialIndex(); i++) {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Show feedback group ${i + 1}`);
-      dot.addEventListener("click", () => { testimonialIndex = i; renderTestimonials(); restartTestimonials(); });
-      dotsWrap.appendChild(dot);
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var parent = a.parentElement;
+          if (isMobile() && parent.classList.contains('has-dropdown') && a.classList.contains('nav-link')) {
+            e.preventDefault();
+            parent.classList.toggle('open');
+            return;
+          }
+          nav.classList.remove('open');
+        });
+      });
     }
-  }
 
-  function moveTestimonial(direction) {
-    testimonialIndex += direction;
-    if (testimonialIndex > maxTestimonialIndex()) testimonialIndex = 0;
-    if (testimonialIndex < 0) testimonialIndex = maxTestimonialIndex();
-    renderTestimonials();
-  }
+    // ---- HERO SLIDER (3 slides) ----
+    var slides = document.querySelectorAll('.hero-slide');
+    if (slides.length > 1) {
+      var idx = 0;
+      var cur = document.getElementById('heroCur');
+      var line = document.querySelector('.hero-pag .line i');
+      var hero = document.getElementById('home');
 
-  function stopTestimonials() { clearInterval(testimonialTimer); }
-  function restartTestimonials() {
-    stopTestimonials();
-    if (maxTestimonialIndex() > 0) testimonialTimer = setInterval(() => moveTestimonial(1), 5200);
-  }
+      var runLine = function () {
+        if (!line) return;
+        line.classList.remove('run');
+        void line.offsetWidth;            // restart CSS animation
+        line.classList.add('run');
+      };
+      var show = function (n) {
+        slides[idx].classList.remove('active');
+        slides[idx].setAttribute('aria-hidden', 'true');
+        idx = (n + slides.length) % slides.length;
+        slides[idx].classList.add('active');
+        slides[idx].setAttribute('aria-hidden', 'false');
+        if (cur) cur.textContent = '0' + (idx + 1);
+        runLine();
+      };
 
-  if (track && cards.length && dotsWrap) {
-    buildTestimonialDots();
-    renderTestimonials();
-    restartTestimonials();
-    nextTestimonial?.addEventListener("click", () => { moveTestimonial(1); restartTestimonials(); });
-    prevTestimonial?.addEventListener("click", () => { moveTestimonial(-1); restartTestimonials(); });
-    const carousel = document.querySelector(".testimonial-carousel");
-    carousel.addEventListener("mouseenter", stopTestimonials);
-    carousel.addEventListener("mouseleave", restartTestimonials);
-    window.addEventListener("resize", () => { testimonialIndex = 0; buildTestimonialDots(); renderTestimonials(); });
-  }
+      // auto-advance when the progress line finishes (pauses on hover via CSS)
+      if (line) line.addEventListener('animationend', function () { show(idx + 1); });
 
-});
+      var prev = document.querySelector('.hero-prev');
+      var next = document.querySelector('.hero-next');
+      if (prev) prev.addEventListener('click', function () { show(idx - 1); });
+      if (next) next.addEventListener('click', function () { show(idx + 1); });
+
+      // touch swipe
+      var sx = null;
+      if (hero) {
+        hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        hero.addEventListener('touchend', function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          if (Math.abs(dx) > 50) show(dx < 0 ? idx + 1 : idx - 1);
+          sx = null;
+        }, { passive: true });
+      }
+
+      // fallback autoplay if CSS animations are disabled (reduced motion)
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(function () { show(idx + 1); }, 7000);
+      }
+      runLine();
+    }
+
+    // ---- Header shadow + progress + active nav ----
+    var header = document.getElementById('siteHeader');
+    var links = document.querySelectorAll('.main-nav .nav-link');
+    var sections = [];
+    links.forEach(function (l) {
+      var parts = l.getAttribute('href').split('#');
+      var el = parts[1] && document.getElementById(parts[1]);
+      if (el) sections.push({ link: l, el: el });
+    });
+    function onScroll() {
+      var y = window.scrollY;
+      if (header) header.classList.toggle('scrolled', y > 10);
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+      var current = null, pos = y + 170;
+      sections.forEach(function (s) { if (s.el.offsetTop <= pos) current = s; });
+      if (current) {
+        links.forEach(function (l) { l.classList.remove('active'); });
+        current.link.classList.add('active');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ---- Counters ----
+    function animate(el) {
+      var target = parseInt(el.dataset.count, 10);
+      var suffix = el.dataset.suffix || '';
+      var comma = el.dataset.comma;
+      var start = null, dur = 1700;
+      function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1);
+        var v = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = (comma ? v.toLocaleString('en-IN') : v) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // ---- Fade-up / reveal animations ----
+    var targets = document.querySelectorAll('.fade-up,.fade-left,.fade-right,.zoom-in');
+    var counters = document.querySelectorAll('[data-count]');
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+      targets.forEach(function (t) { io.observe(t); });
+
+      var co = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { animate(e.target); co.unobserve(e.target); }
+        });
+      }, { threshold: .5 });
+      counters.forEach(function (c) { co.observe(c); });
+    } else {
+      targets.forEach(function (t) { t.classList.add('in'); });
+    }
+
+    // Feedback carousel runs on pure CSS (.tm-track) — no JS needed.
+  });
+})();
