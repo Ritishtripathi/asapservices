@@ -191,3 +191,54 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 });
+
+
+const drawer = document.getElementById("sideDrawer");
+const overlay = document.getElementById("drawerOverlay");
+const openBtn = document.getElementById("drawerOpen");
+const closeBtn = document.getElementById("drawerClose");
+
+function openDrawer() {
+    drawer.classList.add("active");
+    overlay.classList.add("active");
+    document.body.classList.add("drawer-locked");
+
+    drawer.setAttribute("aria-hidden", "false");
+    openBtn.setAttribute("aria-expanded", "true");
+}
+
+function closeDrawer() {
+    drawer.classList.remove("active");
+    overlay.classList.remove("active");
+    document.body.classList.remove("drawer-locked");
+
+    drawer.setAttribute("aria-hidden", "true");
+    openBtn.setAttribute("aria-expanded", "false");
+}
+
+openBtn.addEventListener("click", openDrawer);
+closeBtn.addEventListener("click", closeDrawer);
+overlay.addEventListener("click", closeDrawer);
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeDrawer();
+    }
+});
+
+// Services Dropdown
+const servicesToggle = document.getElementById("servicesToggle");
+
+servicesToggle.addEventListener("click", function() {
+    const parent = this.closest(".drawer-dropdown");
+    const isOpen = parent.classList.toggle("open");
+
+    this.setAttribute("aria-expanded", isOpen);
+});
+
+// Close drawer after navigation
+drawer.querySelectorAll(
+    'a:not(.drawer-cta)'
+).forEach(function(link) {
+    link.addEventListener("click", closeDrawer);
+});
