@@ -977,3 +977,348 @@ main{
     }
 }
 
+
+/* ==========================================
+   ASAP INDIA - SIDE DRAWER HEADER
+========================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    box-shadow: 0 4px 25px rgba(33, 19, 63, 0.07);
+}
+
+.header-inner {
+    max-width: 1320px;
+    min-height: 88px;
+    margin: auto;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand img {
+    width: 175px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-call {
+    color: #21133f;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.header-call i {
+    color: #e97836;
+    margin-right: 7px;
+}
+
+.drawer-open {
+    border: 0;
+    background: #21133f;
+    color: #fff;
+    padding: 15px 22px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.drawer-open:hover {
+    background: #e97836;
+    transform: translateY(-2px);
+}
+
+.drawer-open i {
+    font-size: 20px;
+}
+
+/* Overlay */
+
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 8, 28, .65);
+    backdrop-filter: blur(4px);
+    z-index: 1998;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s ease;
+}
+
+.drawer-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Side Drawer */
+
+.side-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 450px;
+    max-width: 90%;
+    height: 100vh;
+    height: 100dvh;
+    background: #21133f;
+    color: #fff;
+    z-index: 1999;
+    transform: translateX(105%);
+    transition: transform .45s cubic-bezier(.77, 0, .18, 1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.side-drawer.active {
+    transform: translateX(0);
+}
+
+/* Drawer Header */
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.drawer-header img {
+    width: 150px;
+    max-height: 55px;
+    object-fit: contain;
+}
+
+.drawer-close {
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.drawer-close:hover {
+    background: #e97836;
+    border-color: #e97836;
+    transform: rotate(90deg);
+}
+
+/* Drawer Navigation */
+
+.drawer-content {
+    padding: 35px 35px 25px;
+    flex: 1;
+}
+
+.drawer-label {
+    color: #e97836;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.drawer-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer-nav > a,
+.drawer-dropdown-toggle {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #fff;
+    text-decoration: none;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    background: transparent;
+    font-size: 19px;
+    font-weight: 600;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.drawer-nav > a span,
+.drawer-dropdown-toggle span {
+    color: #e97836;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.drawer-nav > a:hover,
+.drawer-dropdown-toggle:hover {
+    color: #e97836;
+    padding-left: 10px;
+}
+
+.drawer-dropdown-toggle {
+    justify-content: flex-start;
+}
+
+.drawer-dropdown-toggle i {
+    margin-left: auto;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.drawer-dropdown.open .drawer-dropdown-toggle i {
+    transform: rotate(45deg);
+    color: #e97836;
+}
+
+/* Submenu */
+
+.drawer-submenu {
+    display: none;
+    padding: 8px 0 12px 38px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.drawer-dropdown.open .drawer-submenu {
+    display: block;
+    animation: submenuFade .3s ease;
+}
+
+.drawer-submenu a {
+    display: block;
+    color: #d6d0e2;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px 0;
+    transition: .3s;
+}
+
+.drawer-submenu a:hover {
+    color: #e97836;
+    padding-left: 8px;
+}
+
+@keyframes submenuFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CTA */
+
+.drawer-cta {
+    margin-top: 30px;
+    background: #e97836;
+    color: #fff;
+    padding: 17px 20px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.drawer-cta:hover {
+    background: #fff;
+    color: #21133f;
+}
+
+/* Drawer Footer */
+
+.drawer-footer {
+    padding: 22px 35px 28px;
+    background: rgba(0,0,0,.15);
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.drawer-footer p {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.drawer-footer > a {
+    color: #e97836;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.drawer-social {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 20px;
+    color: #aaa1bb;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+    .header-inner {
+        min-height: 72px;
+        padding: 10px 16px;
+    }
+
+    .brand img {
+        width: 125px;
+    }
+
+    .header-call {
+        display: none;
+    }
+
+    .drawer-open {
+        padding: 12px 15px;
+        gap: 9px;
+    }
+
+    .side-drawer {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .drawer-content {
+        padding: 25px 25px;
+    }
+
+    .drawer-header {
+        padding: 20px 25px;
+    }
+
+    .drawer-footer {
+        padding: 20px 25px;
+    }
+}
+
+body.drawer-locked {
+    overflow: hidden;
+}
