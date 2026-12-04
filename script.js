@@ -148,3 +148,46 @@
     // Feedback carousel runs on pure CSS (.tm-track) — no JS needed.
   });
 })();
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.getElementById("menuToggle");
+    const nav = document.getElementById("mainNav");
+
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", function () {
+
+        const isOpen = nav.classList.toggle("active");
+
+        toggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+    document.querySelectorAll(".asap-header .has-dropdown > .nav-link")
+        .forEach(function (link) {
+
+            link.addEventListener("click", function (e) {
+
+                if (window.innerWidth <= 991) {
+                    e.preventDefault();
+
+                    const parent = this.parentElement;
+                    parent.classList.toggle("open");
+                }
+
+            });
+
+        });
+
+    document.querySelectorAll("#mainNav a:not(.has-dropdown > .nav-link)")
+        .forEach(function (link) {
+
+            link.addEventListener("click", function () {
+                nav.classList.remove("active");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+
+        });
+
+});
